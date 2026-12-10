@@ -16,7 +16,7 @@
 <p>Clone or download the repository</p>
 
 ```shell
-
+  https://github.com/MAbdurahman/js-countdown-timer.git
 ```
 <p>Then, in the browser open the index.html file</p>
 

@@ -24,6 +24,58 @@
 	<script defer src="./js/scripts.js"></script>
 </head>
 <body>
+	<section class="title-section">
+		<h1 class="title">Countdown</h1>
+	</section>
+<main class="utils-grid-center">
+	<section class="countdown-counters">
+		<div class="day-counter">
+			<h2 id="day">00</h2>
+			<span class="counter-caption">days</span>
+		</div>
+		<div class="hour-counter">
+			<h2 id="hour">00</h2>
+			<span class="counter-caption">hrs</span>
+		</div>
+		<div class="minute-counter">
+			<h2 id="minute">00</h2>
+			<span class="counter-caption">mins</span>
+		</div>
+		<div class="second-counter">
+			<h2 id="second">00</h2>
+			<span class="counter-caption">sec</span>
+		</div>
+	</section>
+	<form action="" id="main-form" class="util-grid-center">
+		<section class="input-field-containers">
+			<div class="col-3 input-effect">
+				<input type="number" step="1.0" id="days" name="days" class="effect-07" value="">
+				<label for="days">Days</label>
+				<span class="focus-background"></span>
+			</div>
+			<div class="col-3 input-effect">
+				<input type="number" step="1.0" id="hours" name="hours" class="effect-07" value="">
+				<label for="hours">Hours</label>
+				<span class="focus-background"></span>
+			</div>
+			<div class="col-3 input-effect">
+				<input type="number" step="1.0" id="minutes" name="minutes" class="effect-07" value="">
+				<label for="minutes">Minutes</label>
+				<span class="focus-background"></span>
+			</div>
+			<div class="col-3 input-effect">
+				<input type="number" step="1.0" id="seconds" name="seconds" class="effect-07" value="">
+				<label for="seconds">Seconds</label>
+				<span class="focus-background"></span>
+			</div>
+			
+		</section>
+		<section class="button-container">
+			<button id="start-button" class="button-3d utils-add-cursor start-button">start</button>
+			<button id="reset-button" class="button-3d utils-add-cursor reset-button">reset</button>
+		</section>
+	</form>
+</main>
 
 </body>
 </html>
