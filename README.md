@@ -1,0 +1,23 @@
+# js-countdown-timer
+#### <p>A responsive, countdown timer built with HTML5, CSS3 with Grid/Flexbox layout, and vanilla JavaScript. A dependency-free countdown timer with custom float-labels number fields, 3D-style buttons, SweetAlert one feedback, and feature a clean interactive UI.</p>
+
+## Features
+- [x] Responsive design for various screen sizes
+- [x] Clean Interactive UI
+- [x] 3D-Styled Buttons
+- [x] CSS variables for easy theming
+- [x] Using CSS Grid and Flexbox for layout
+- [x] BEM methodology for naming conventions
+- [x] SEO-friendly structure and meta tags
+- [x] Optimized for performance and fast loading times
+- [x] Built with HTML5, CSS3, and vanilla JavaScript
+
+## To use
+<p>Clone or download the repository</p>
+
+```shell
+
+```
+<p>Then, in the browser open the index.html file</p>
+
+### [Live preview]()
