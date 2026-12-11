@@ -449,28 +449,23 @@ input[type=number] {
 
 .button-container {
    position: relative;
-   width: 148%;
+   width: 145%;
    margin-top: 2em;
    margin-bottom: 1em;
    display: flex;
    flex-direction: row;
+   align-items: center;
    gap: 1rem;
 
-   /* display: flex;
-   flex-direction: row;
-   justify-content: center;
-   align-content: space-evenly; */
 }
+@media (max-width: 390px) {
+   .button-container {
+      margin-left: 3%;
+   }
+}
+
 .input-container {
    width: 100%;
-}
-
-.button-container {
-   display: flex;
-   flex-direction: row;
-   align-items: center;
-   /*margin-left: 3%;*/
-
 }
 
 /*noinspection ALL*/
