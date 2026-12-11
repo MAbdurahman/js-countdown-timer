@@ -26,8 +26,10 @@ document.addEventListener('DOMContentLoaded', () => {
    let intervalId = null;
 
    function updateInputState(input) {
-      input.classList.toggle('has-content', input.value.trim() !== '');
+      const hasContent = input.value.trim() !== '' || input.validity.badInput;
+      input.classList.toggle('has-content', hasContent);
    }
+
 
    Object.values(inputs).forEach((input) => {
       updateInputState(input);
@@ -77,6 +79,12 @@ document.addEventListener('DOMContentLoaded', () => {
          swal('Invalid Entry', 'Enter Non-negative Whole Numbers Only!', 'error')
          return;
       }
+
+      if (inputElements.some((input) => input.validity.badInput)) {
+         swal('Invalid Entry', 'Enter Non-negative Whole Numbers Only!', 'error')
+         return;
+      }
+
 
       const [days, hours, minutes, seconds] = values;
       const totalSeconds =
