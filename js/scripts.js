@@ -65,7 +65,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const inputElements = Object.values(inputs);
 
       if (inputElements.every((input) => input.value.trim() === '')) {
-         swal('Invalid Entry', 'Enter At Least On Value For The Timer!', 'error');
+         swal('Invalid Entry', 'Enter At Least One Value For The Timer!', 'error');
          return;
       }
 
