@@ -21,6 +21,6 @@
 ```
 <p>Then, in the browser open the index.html file</p>
 
-### [Live preview]()
+### [Live preview](https://js-countdown-timer-chi.vercel.app/)
 
 <img width="800" height="376" alt="js-countdown-timer" src="https://github.com/user-attachments/assets/cb819614-583b-4873-9bdf-6e3ec85cc7d8" />
