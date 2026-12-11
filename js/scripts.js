@@ -66,6 +66,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
       const inputElements = Object.values(inputs);
 
+      if (inputElements.some((input) => input.validity.badInput)) {
+         swal('Invalid Entry', 'Enter Non-negative Whole Numbers Only!', 'error')
+         return;
+      }
+
       if (inputElements.every((input) => input.value.trim() === '')) {
          swal('Invalid Entry', 'Enter At Least One Value For The Timer!', 'error');
          return;
@@ -80,10 +85,7 @@ document.addEventListener('DOMContentLoaded', () => {
          return;
       }
 
-      if (inputElements.some((input) => input.validity.badInput)) {
-         swal('Invalid Entry', 'Enter Non-negative Whole Numbers Only!', 'error')
-         return;
-      }
+
 
 
       const [days, hours, minutes, seconds] = values;
