@@ -395,7 +395,8 @@ input[type=number] {
 
 .effect-07 {
    position: relative;
-   width: 100%;
+   /*width: 100%;*/
+   max-width: 100%;
    display: inline-block;
    padding: 8px 16px;
    font: 20/1.5 var(--font-body);
@@ -464,6 +465,14 @@ input[type=number] {
    width: 100%;
 }
 
+.button-container {
+   display: flex;
+   flex-direction: row;
+   align-items: center;
+   /*margin-left: 3%;*/
+
+}
+
 /*noinspection ALL*/
 .start-button.button-3d,
 .reset-button.button-3d {
@@ -480,8 +489,6 @@ input[type=number] {
    letter-spacing: 1px;
    text-transform: uppercase;
    text-align: center;
-
-
    border-radius: 0 0 5px 5px;
    -webkit-border-radius: 0 0 5px 5px;
    -moz-border-radius: 0 0 5px 5px;
@@ -526,6 +533,20 @@ button.button-3d:active {
 .reset-button.button-3d {
    background-color: var(--color-neutral-300);
    color: var(--color-neutral-900);
+}
+
+@media screen and (max-width: 405px) {
+   .start-button.button-3d,
+   .reset-button.button-3d {
+      width: 32%;
+   }
+}
+
+@media screen and (max-width: 390px) {
+   .start-button.button-3d,
+   .reset-button.button-3d {
+      width: 30%;
+   }
 }
 
 .title-section {
