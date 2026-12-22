@@ -4,7 +4,6 @@ document.addEventListener('DOMContentLoaded', () => {
    const form = document.getElementById('main-form');
    const audioSound = document.getElementById('audio-sound');
 
-
    const inputs = {
       days: document.getElementById('days'),
       hours: document.getElementById('hours'),
@@ -22,6 +21,7 @@ document.addEventListener('DOMContentLoaded', () => {
    const secondsPerMinute = 60;
    const secondsPerHour = 60 * secondsPerMinute;
    const secondsPerDay = 24 * secondsPerHour;
+   const storageKey = 'countdownEndTime';
 
    let intervalId = null;
 
@@ -29,7 +29,6 @@ document.addEventListener('DOMContentLoaded', () => {
       const hasContent = input.value.trim() !== '' || input.validity.badInput;
       input.classList.toggle('has-content', hasContent);
    }
-
 
    Object.values(inputs).forEach((input) => {
       updateInputState(input);
@@ -44,8 +43,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
    function updateDisplay(totalSeconds) {
       const days = Math.floor(totalSeconds / secondsPerDay);
-      const hours = Math.floor((totalSeconds % secondsPerDay) / secondsPerHour);
-      const minutes = Math.floor((totalSeconds % secondsPerHour) / secondsPerMinute);
+      const hours = Math.floor(
+         (totalSeconds % secondsPerDay) / secondsPerHour
+      );
+      const minutes = Math.floor(
+         (totalSeconds % secondsPerHour) / secondsPerMinute
+      );
       const seconds = totalSeconds % secondsPerMinute;
 
       displays.days.textContent = formatNumber(days);
@@ -61,13 +64,87 @@ document.addEventListener('DOMContentLoaded', () => {
       }
    }
 
+   function saveEndTime(endTime) {
+      try {
+         localStorage.setItem(storageKey, String(endTime));
+      } catch (error) {
+         console.warn('Could not save the timer:', error);
+      }
+   }
+
+   function clearSavedTimer() {
+      try {
+         localStorage.removeItem(storageKey);
+      } catch (error) {
+         console.warn('Could not clear the saved timer:', error);
+      }
+   }
+
+   function playBell() {
+      audioSound.currentTime = 0;
+      audioSound.play().catch((error) => {
+         console.warn('Could not play the bell sound:', error);
+      });
+   }
+
+   function startTimer(endTime) {
+      stopTimer();
+
+      function tick() {
+         const remaining = Math.max(
+            0,
+            Math.ceil((endTime - Date.now()) / 1000)
+         );
+
+         updateDisplay(remaining);
+
+         if (remaining === 0) {
+            stopTimer();
+            clearSavedTimer();
+            playBell();
+         }
+      }
+
+      tick();
+
+      // Only start the interval if the timer has not already expired.
+      if (endTime > Date.now()) {
+         intervalId = setInterval(tick, 250);
+      }
+   }
+
+   function restoreTimer() {
+      let savedValue;
+
+      try {
+         savedValue = localStorage.getItem(storageKey);
+      } catch (error) {
+         console.warn('Could not restore the timer:', error);
+         return;
+      }
+
+      if (savedValue === null) {
+         return;
+      }
+
+      const endTime = Number(savedValue);
+
+      if (!Number.isSafeInteger(endTime) || endTime <= Date.now()) {
+         clearSavedTimer();
+         updateDisplay(0);
+         return;
+      }
+
+      startTimer(endTime);
+   }
+
    form.addEventListener('submit', (event) => {
       event.preventDefault();
 
       const inputElements = Object.values(inputs);
 
       if (inputElements.some((input) => input.validity.badInput)) {
-         swal('Invalid Entry', 'Enter Non-negative Whole Numbers Only!', 'error')
+         swal('Invalid Entry', 'Enter Non-negative Whole Numbers Only!', 'error');
          return;
       }
 
@@ -81,12 +158,9 @@ document.addEventListener('DOMContentLoaded', () => {
       );
 
       if (values.some((value) => !Number.isSafeInteger(value) || value < 0)) {
-         swal('Invalid Entry', 'Enter Non-negative Whole Numbers Only!', 'error')
+         swal('Invalid Entry', 'Enter Non-negative Whole Numbers Only!', 'error');
          return;
       }
-
-
-
 
       const [days, hours, minutes, seconds] = values;
       const totalSeconds =
@@ -96,42 +170,31 @@ document.addEventListener('DOMContentLoaded', () => {
          seconds;
 
       if (!Number.isSafeInteger(totalSeconds) || totalSeconds <= 0) {
-         swal('Invalid Entry', 'Enter A Valid Duration Greater Than Zero!', 'error')
+         swal('Invalid Entry', 'Enter A Valid Duration Greater Than Zero!', 'error');
          return;
       }
 
       const endTime = Date.now() + totalSeconds * 1000;
 
       if (!Number.isSafeInteger(endTime)) {
-         swal('Invalid Entry', 'The Duration Is Too Large!', 'error')
+         swal('Invalid Entry', 'The Duration Is Too Large!', 'error');
          return;
       }
 
-      stopTimer();
-      updateDisplay(totalSeconds);
-
-      intervalId = setInterval(() => {
-         const remaining = Math.max(0, Math.ceil((endTime - Date.now()) / 1000));
-         updateDisplay(remaining);
-
-         if (remaining === 0) {
-            stopTimer();
-
-            audioSound.currentTime = 0;
-            audioSound.play().catch((error) => {
-               console.warn('Could not play the bell sound:', error);
-            });
-         }
-      }, 250);
+      saveEndTime(endTime);
+      startTimer(endTime);
    });
 
    form.addEventListener('reset', () => {
       stopTimer();
+      clearSavedTimer();
       updateDisplay(0);
 
-      // The browser restores the fields' default values after the reset event.
+      // The browser restores default field values after the reset event.
       setTimeout(() => {
          Object.values(inputs).forEach(updateInputState);
       }, 0);
    });
+
+   restoreTimer();
 });
